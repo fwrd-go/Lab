@@ -1222,7 +1222,7 @@ body #j-work [data-panel="1"] .map-layout.list-first #resident-map-canvas{displa
  body #j-work [data-panel="1"] .map-layout #map{height:100%!important;min-height:0!important}
 }
 </style>
-<script src="../lab-data.js"></script></head>
+<script src="../lab-config.js"></script><script src="../lab-data.js"></script></head>
 <body><div style="padding:10px 14px;background:#f4c344;color:#171717;font:700 13px/1.5 Arial,sans-serif;text-align:center">FWRD LAB · FICTIONAL SAMPLE DATA · NOT AN OFFICIAL SERVICE · <a href="../" style="color:inherit;text-decoration:underline">LAB HOME</a></div>
   <header class="site-header">
     <div class="brand" aria-label="Demo City Property Guide">
@@ -1373,7 +1373,7 @@ body #j-work [data-panel="1"] .map-layout.list-first #resident-map-canvas{displa
     const listEl=document.getElementById('property-list');
     const searchEl=document.getElementById('search');
     const educationDialog=document.getElementById('education-dialog');
-    const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([39.712,-104.975],12);
+    const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView(window.FWRD_LAB_CONFIG.center,12);
     // FWRD Civic Cutout / Architectural Dashes. Real vector geography, not a drawn map.
     let civicStylePromise=null;
     function civicStyle(){
@@ -2055,7 +2055,7 @@ function downloadPacket(){
     document.getElementById('fwrd-property-preview').addEventListener('close',()=>{fwrdPreviewKey=null});
     const regionNames=['North','South','East','West'];
     const regionAssignments=new Map(),regionNeighborhoodLists=new Map(regionNames.map(name=>[name,[]]));
-    let regionCenter={lat:39.712,lng:-104.975};
+    let regionCenter={lat:window.FWRD_LAB_CONFIG.center[0],lng:window.FWRD_LAB_CONFIG.center[1]};
     function configureRegionGroups(features){
       const boundsByName=new Map();
       features.forEach(function(feature){
@@ -2145,7 +2145,7 @@ function downloadPacket(){
       const label=document.getElementById('j-fresh-label'),lines=document.getElementById('j-fresh-lines'),dot=document.querySelector('#freshness .fresh-dot'),audit=state.audit;
       if(errorMessage||!audit||!audit.checked_at||!Number.isFinite(Date.parse(audit.checked_at))){label.textContent=errorMessage||'Could not check DEMO website';dot.style.background='#8b999c';lines.hidden=true;return}
       label.textContent='DEMO Website Check:';dot.style.background=isFresh()?'#23865b':'#b1782e';lines.hidden=false;
-      const date=new Date(audit.checked_at),zone='America/Denver';
+      const date=new Date(audit.checked_at),zone=window.FWRD_LAB_CONFIG.timeZone;
       document.getElementById('j-fresh-date').textContent=new Intl.DateTimeFormat('en-US',{month:'numeric',day:'numeric',timeZone:zone}).format(date)+' · '+new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:zone}).format(date);
       const total=Number(audit.lba_published_total),records=Object.values(audit.records||{});document.getElementById('j-fresh-total').textContent=Number.isFinite(total)?total.toLocaleString()+' Total DEMO Properties':'Total DEMO properties unavailable';
       document.getElementById('j-fresh-warning').hidden=isFresh();
